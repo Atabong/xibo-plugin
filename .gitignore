@@ -11,7 +11,7 @@ npm-debug.log
 yarn-error.log
 
 # CI-only scratch dir for the contract-validation job
-# (see .github/workflows/ci.yml -> job "contract"). Must not be committed.
+# (old ci.yml; scripts/ci now installs tools into $RUNNER_TEMP). Must not be committed.
 /ci-contract-tools/
 /ci-lint-tools/
 /sampleData.json

@@ -3,9 +3,9 @@
  *
  * Target runtime: the Xibo Player's Chromium (>= 60), so ES2019 source
  * level is safe. The onRender CDATA block is extracted into a temp
- * file by scripts/extract-onrender.mjs before lint; see .github/workflows/ci.yml.
+ * file by scripts/extract-onrender.mjs before lint; see scripts/ci/onrender-lint.sh.
  *
- * Pins: eslint 8.57.1 (committed in .github/workflows/ci.yml install step).
+ * Pins: eslint 8.57.1 (scripts/ci/onrender-lint.sh install step).
  */
 module.exports = {
     root: true,
