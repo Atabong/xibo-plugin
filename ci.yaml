@@ -1,0 +1,32 @@
+# nadwell-ci config (README: nadwell-ci-agent/crates/nadwell-ci).
+# Units come from the build tools' own graphs; this file holds only exceptions.
+#
+# Detected: `@crowdaq/widget-v2` (modules/widget-v2/package.json, npm; build + vitest test).
+# Declared: `plugin`, the v1 Xibo plugin at the repo root (XML manifest, data contract,
+# onRender JS). nadwell-ci v0.2.5 declares a unit only with kind npm, cargo or dotnet and
+# has no kind for a plain command; `cargo` is used because it has no install step and no
+# ecosystem selectors: both its tasks are full command overrides, no cargo command runs.
+# A PR runs `build` + `test` of each changed unit, a push to main runs `build`, the hourly
+# schedule and workflow_dispatch run everything.
+#
+#   unit                path                build                       test
+#   plugin              (root)              release zip                 contract + manifest + onRender lint
+#   @crowdaq/widget-v2  modules/widget-v2   tsc --noEmit + tsup         vitest run
+
+# Old ci.yml jobs took 12-24 s each on ubuntu-latest (runs 27130494148, 27126649258).
+timeout_minutes: 15
+
+units:
+  "plugin":
+    path: ""
+    kind: cargo
+    commands:
+      build: bash scripts/ci/package.sh
+      test: bash scripts/ci/plugin-test.sh
+  "@crowdaq/widget-v2":
+    commands:
+      build: npm --prefix modules/widget-v2 run typecheck && npm --prefix modules/widget-v2 run build
+
+# Lane scripts live in the plugin unit's tree; the onRender extractor is read by its test.
+global:
+  - "scripts/ci/**"
